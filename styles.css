@@ -7,6 +7,9 @@
 @font-face{font-family:"Onest";src:url(assets/fonts/onest-lat.woff2) format("woff2");font-weight:300 700;font-style:normal;font-display:swap;
   unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
+@font-face{font-family:"Noto Sans Armenian";src:url(assets/fonts/noto-sans-armenian-hy.woff2) format("woff2");font-weight:200 700;font-style:normal;font-display:swap;
+  unicode-range:U+0308,U+0530-058F,U+2010,U+2024,U+25CC,U+FB13-FB17}
+
 :root{
   --ink:#0A0B0E;          /* основной фон */
   --ink-2:#101216;        /* чередующаяся секция */
@@ -20,8 +23,8 @@
   --accent-soft:#8DA0FF;
   --tg:#2AABEE;
   --max:#6E54FF;
-  --display:"Unbounded",system-ui,sans-serif;
-  --sans:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --display:"Unbounded","Noto Sans Armenian",system-ui,sans-serif;
+  --sans:"Onest","Noto Sans Armenian",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
   --container:1180px;
   --pad-x:20px;
@@ -303,3 +306,16 @@ ul{margin:0; padding:0; list-style:none}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s !important; animation-iteration-count:1 !important; transition-duration:.001s !important}
 }
+
+.header__lang{font-family:var(--mono); font-size:11px; letter-spacing:.14em; color:var(--muted); text-decoration:none; padding:6px 8px; border:1px solid var(--line-2); border-radius:6px}
+.header__lang:hover{color:var(--paper)}
+.footer__legal{margin:0 0 12px; font-size:12.5px; line-height:1.7; color:var(--muted-2)}
+@media (max-width:899px){.header__lang{display:none}}
+
+.company-card{margin-top:56px; border:1px solid var(--line); border-radius:16px; background:var(--card); padding:26px 28px}
+.company-card__list{margin:16px 0 0; display:grid}
+.company-card__list>div{display:grid; grid-template-columns:240px 1fr; gap:6px 24px; padding:13px 0; border-top:1px solid var(--line-2)}
+.company-card__list dt{font-size:13.5px; color:var(--muted-2)}
+.company-card__list dd{margin:0; font-size:15.5px; color:var(--paper); overflow-wrap:anywhere}
+.company-card__list a{color:var(--paper); text-decoration:underline; text-underline-offset:3px}
+@media (max-width:700px){.company-card{padding:20px 18px}.company-card__list>div{grid-template-columns:1fr}}

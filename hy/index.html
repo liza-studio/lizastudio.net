@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<!-- Armenian draft by Claude; needs native-speaker proofreading before wide promotion -->
+<html lang="hy">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Liza Studio — երկարաժամկետ հիշողությամբ արհեստական բանականության գործակալների թիմեր՝ ձեր սեփական սերվերում</title>
+  <meta name="description" content="Liza Studio-ն ստեղծում է արհեստական բանականության գործակալների թիմեր՝ ընդհանուր երկարաժամկետ հիշողությամբ։ Անհատների համար անվճար է, ընկերությունների համար՝ տեղակայվում է առանձնացված սերվերում։ skillmem հիշողության շերտը բաց կոդով է՝ Apache-2.0 արտոնագրով։">
+  <meta name="theme-color" content="#0A0B0E">
+  <link rel="canonical" href="https://lizastudio.net/hy/">
+  <link rel="alternate" hreflang="en" href="https://lizastudio.net/">
+  <link rel="alternate" hreflang="hy" href="https://lizastudio.net/hy/">
+  <link rel="alternate" hreflang="x-default" href="https://lizastudio.net/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Liza Studio">
+  <meta property="og:url" content="https://lizastudio.net/hy/">
+  <meta property="og:title" content="Liza Studio — երկարաժամկետ հիշողությամբ արհեստական բանականության գործակալների թիմեր">
+  <meta property="og:description" content="Արհեստական բանականության գործակալների թիմ՝ ընդհանուր երկարաժամկետ հիշողությամբ։ Անհատների համար՝ անվճար, ընկերությունների համար՝ առանձնացված սերվերում։ Բաց կոդով հիշողության շերտ՝ skillmem։">
+  <meta property="og:locale" content="hy_AM">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://lizastudio.net/#org",
+      "name": "Liza Studio",
+      "legalName": "Liza Studio LLC",
+      "taxID": "02963159",
+      "foundingDate": "2026-12-08",
+      "address": {"@type": "PostalAddress", "streetAddress": "Փավստոս Բուզանդի փող. 17, գրասենյակ 239", "addressLocality": "Երևան", "postalCode": "0010", "addressCountry": "AM"},
+      "url": "https://lizastudio.net/",
+      "description": "Liza-ի՝ ընդհանուր երկարաժամկետ հիշողությամբ արհեստական բանականության գործակալների թիմի, և skillmem-ի՝ կոդավորման գործակալների համար բաց կոդով հիշողության շերտի մշակողը։",
+      "sameAs": ["https://github.com/liza-studio"]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Liza բիզնեսի համար",
+      "inLanguage": "hy",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Linux (սեփական սերվերում)",
+      "publisher": {"@id": "https://lizastudio.net/#org"},
+      "offers": [
+        {"@type": "Offer", "name": "Անհատական", "price": "0", "priceCurrency": "USD"},
+        {"@type": "Offer", "name": "Թիմային", "price": "490", "priceCurrency": "USD"},
+        {"@type": "Offer", "name": "Կորպորատիվ", "price": "1900", "priceCurrency": "USD"}
+      ]
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "skillmem",
+      "codeRepository": "https://github.com/liza-studio/skillmem",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "programmingLanguage": "Python",
+      "publisher": {"@id": "https://lizastudio.net/#org"}
+    }
+  ]
+}
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="../assets/lisa-favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../styles.css?v=20261208b">
+  <style>
+    .price{font-family:var(--display); font-weight:200; font-size:34px; letter-spacing:-.02em; color:var(--paper); line-height:1.1}
+    .price small{font-family:var(--mono); font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted-2)}
+    .plan ul{margin:6px 0 0; padding:0; list-style:none; display:grid; gap:7px; font-size:14.5px; line-height:1.5; color:var(--muted)}
+    .plan li{padding-left:16px; position:relative}
+    .plan li::before{content:""; position:absolute; left:0; top:.62em; width:6px; height:6px; border-radius:50%; background:var(--accent-soft)}
+    .plan--main{border-color:var(--accent)}
+    .plan .btn{margin-top:12px; justify-self:start}
+    .code{font-family:var(--mono); font-size:13.5px; background:#0D0F13; border:1px solid var(--line); border-radius:10px; padding:12px 14px; color:var(--paper); overflow-x:auto; white-space:nowrap}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Անցնել բովանդակությանը</a>
+
+  <header class="site-header">
+    <div class="container header__inner">
+      <a class="logo" href="./" aria-label="Liza Studio — գլխավոր էջ">
+        <svg class="logo__mark" viewBox="-100 -100 200 200" width="30" height="30" aria-hidden="true">
+          <g><circle cx="82" cy="0" r="9" fill="currentColor"></circle><circle cx="-58" cy="58" r="6.5" fill="currentColor"></circle><circle cx="-30" cy="-76" r="5" fill="#3D5AE0"></circle></g>
+          <g><circle cx="48" cy="-12" r="4" fill="currentColor" opacity="0.55"></circle></g>
+          <circle cx="0" cy="0" r="16" fill="currentColor"></circle>
+          <circle cx="0" cy="0" r="5" fill="#3D5AE0"></circle>
+        </svg>
+        <span class="logo__word">Liza <span class="logo__muted">Studio</span></span>
+      </a>
+
+      <nav class="header__nav" aria-label="Հիմնական ընտրացանկ">
+        <a class="header__link" href="#business">Բիզնեսի համար</a>
+        <a class="header__link" href="#skillmem">skillmem</a>
+        <a class="header__link" href="#pricing">Գներ</a>
+        <a class="header__link" href="agentarium.html">Agentarium</a>
+        <a class="header__link" href="https://github.com/liza-studio/skillmem" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+
+      <div class="header__right">
+        <a class="header__lang" href="../" hreflang="en" lang="en" aria-label="English">EN</a>
+        <a class="btn btn--primary btn--sm header__cta" href="mailto:hello@lizastudio.net?subject=Liza%20for%20Business">
+          <span class="btn__full">Խոսեք մեզ հետ</span>
+          <span class="btn__short" aria-hidden="true">Կապ</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <button class="header__burger" type="button" aria-label="Բացել ընտրացանկը" aria-expanded="false" aria-controls="mobile-menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Բջջային ընտրացանկ" hidden>
+      <a href="#business">Բիզնեսի համար</a>
+      <a href="#skillmem">skillmem</a>
+      <a href="#pricing">Գներ</a>
+      <a href="agentarium.html">Agentarium</a>
+      <a href="https://github.com/liza-studio/skillmem" target="_blank" rel="noopener">GitHub</a>
+      <a href="../" hreflang="en" lang="en">English</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero__media" aria-hidden="true">
+        <video id="hero-video" poster="../assets/liza-poster-hd.jpg"
+               autoplay muted loop playsinline webkit-playsinline preload="auto"
+               disablepictureinpicture disableremoteplayback>
+          <source src="../assets/liza-alive-hd.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <p class="mono-label hero__eyebrow">Արհեստական բանականության գործակալներ՝ երկարաժամկետ հիշողությամբ</p>
+        <h1 class="hero__title"><b>Liza</b>՝ արհեստական բանականության գործակալների թիմ, որը հիշում է ձեր բիզնեսը։</h1>
+        <p class="hero__offer">Անհատների համար՝ անվճար։ Ընկերությունների համար՝ առանձնացված սերվերում։</p>
+        <p class="hero__lead">Տասնչորս մասնագիտացված գործակալներ օգտվում են մեկ ընդհանուր հիշողությունից. հարցումը ստացվում է, այն վերցնում է համապատասխան գործակալը, իսկ սովորածը մնում է հաջորդ անգամի համար։ Ընկերությունները Liza-ն աշխատեցնում են իրենց սեփական սերվերում, ուստի տվյալները երբեք դուրս չեն գալիս այնտեղից։</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="mailto:hello@lizastudio.net?subject=Liza%20for%20Business">Պատվիրել տեղակայում <span aria-hidden="true">→</span></a>
+          <a class="btn btn--outline" href="https://t.me/LizaPetrovna_bot?start=ai_hero" target="_blank" rel="noopener">Փորձել անվճար Telegram-ում <span aria-hidden="true">→</span></a>
+        </div>
+        <p class="mono-label mono-label--muted hero__note">↳ Այսօր հասանելի է Telegram-ում։ Վեբ տարբերակը և API-ն նախատեսված են հետագայում։</p>
+        <div class="hero__stats">
+          <div><b>14</b><span>գործակալ</span></div>
+          <div><b>1</b><span>ընդհանուր հիշողություն</span></div>
+          <div><b>$0</b><span>անհատների համար</span></div>
+          <div><b>Apache-2.0</b><span>բաց հիշողության շերտ</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--cool" id="business">
+      <div class="container">
+        <header class="section__header section__header--row">
+          <div>
+            <p class="mono-label">Բիզնեսի համար</p>
+            <h2 class="section__title section__title--narrow">Գործակալների ձեր սեփական թիմը՝ ձեր սեփական սերվերում։</h2>
+          </div>
+          <p class="section__sub">Մենք տեղադրում ենք Liza-ն ձեր ընկերության համար առանձնացված սերվերում, միացնում այն գործիքներին, որոնցով ձեր աշխատակիցներն արդեն օգտվում են, և հարմարեցնում գործակալներին ձեր գործընթացներին։</p>
+        </header>
+        <div class="grid grid--3 system__cards">
+          <article class="info-card">
+            <p class="mono-label">Տեղակայում</p>
+            <h3 class="info-card__title">Առանձնացված սերվեր։</h3>
+            <p class="info-card__text">Յուրաքանչյուր հաճախորդի համար՝ առանձին օրինակ՝ մեր ամպում կամ ձեր սարքավորման վրա։ Խոսակցությունները, ֆայլերը և հիշողությունը պահվում են այդ սերվերում և չեն խառնվում ուրիշների տվյալների հետ։</p>
+          </article>
+          <article class="info-card">
+            <p class="mono-label">Հիշողություն</p>
+            <h3 class="info-card__title">Գիտելիք, որը մնում է։</h3>
+            <p class="info-card__text">Գործակալները խոսակցությունների միջև պահում են որոշումները, համատեքստը և աշխատանքային կարգը։ Նոր աշխատակիցը հարց է տալիս և ստանում է այն պատասխանը, որը թիմն արդեն մշակել է։</p>
+          </article>
+          <article class="info-card">
+            <p class="mono-label">Հարմարեցում</p>
+            <h3 class="info-card__title">Գործակալներ ձեր աշխատանքի համար։</h3>
+            <p class="info-card__text">Սկսեք ստանդարտ թիմից, ապա ավելացրեք ձեր ոլորտի համար ստեղծված գործակալներ՝ ձեր տվյալների աղբյուրներին և ներքին գործիքներին հասանելիությամբ։</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--paper" id="agents">
+      <div class="container">
+        <header class="section__header section__header--row">
+          <div>
+            <p class="mono-label">Գործակալներ</p>
+            <h2 class="section__title section__title--narrow">Ոչ թե մեկ ընդհանուր բոտ, այլ մասնագետների թիմ։</h2>
+          </div>
+          <p class="section__sub">Յուրաքանչյուր գործակալ ունի իր գործիքներն ու հրահանգները։ Նրանք առաջադրանքներ են փոխանցում միմյանց և աշխատում են նույն հիշողությամբ։ Տասնչորսից մի քանիսը՝</p>
+        </header>
+        <div class="agents-grid">
+          <article class="agent-card">
+            <p class="mono-label">Կենտրոն</p>
+            <h3 class="agent-card__title">Քարտուղար</h3>
+            <p class="agent-card__text">Ընդունում է ցանկացած հարցում, ներգրավում է համապատասխան մասնագետին և հավաքում արդյունքը։ Վարում է օրացույցը և հիշեցումները։</p>
+          </article>
+          <article class="agent-card">
+            <p class="mono-label">Իրավական</p>
+            <h3 class="agent-card__title">Իրավաբան</h3>
+            <p class="agent-card__text">Ստուգում է պայմանագրերը, կազմում պահանջագրեր և պարզ լեզվով բացատրում պարտավորությունները։</p>
+          </article>
+          <article class="agent-card">
+            <p class="mono-label">Որոշումներ</p>
+            <h3 class="agent-card__title">Խորհուրդ</h3>
+            <p class="agent-card__text">Բարդ որոշման համար հավաքում է փորձագետների խումբ՝ դիրքորոշումներ, քննադատություն, եզրակացություն։</p>
+          </article>
+          <article class="agent-card">
+            <p class="mono-label">Փաստաթղթեր</p>
+            <h3 class="agent-card__title">Լուսանկարների մասնագետ</h3>
+            <p class="agent-card__text">Կարդում է տեքստը լուսանկարից կամ սկանից՝ պայմանագիր, հաշիվ, կտրոն, ցուցանակ։</p>
+          </article>
+          <article class="agent-card">
+            <p class="mono-label">Ձայն</p>
+            <h3 class="agent-card__title">Կլոն</h3>
+            <p class="agent-card__text">Թվային երկվորյակ, որը գիտի ձեր համատեքստը և ձեր բացակայության դեպքում գրում է ձեր ոճով։</p>
+          </article>
+          <article class="agent-card">
+            <p class="mono-label">Պատկերներ</p>
+            <h3 class="agent-card__title">Դիզայներ</h3>
+            <p class="agent-card__text">Ստեղծում է պատկերներ առաջադրանքի համար՝ շապիկներ, նկարազարդումներ, վիզուալներ հրապարակումների համար։</p>
+          </article>
+          <article class="agent-card">
+            <p class="mono-label">Տեսանյութ</p>
+            <h3 class="agent-card__title">Վիդեոգրաֆ</h3>
+            <p class="agent-card__text">Տեքստից, նկարներից և գաղափարներից պատրաստում է կարճ հոլովակներ։</p>
+          </article>
+          <article class="agent-card">
+            <p class="mono-label">Ճանապարհորդություն</p>
+            <h3 class="agent-card__title">Ավիաուղեգրերի բաժին</h3>
+            <p class="agent-card__text">Գտնում է չվերթներ ըստ ամսաթվի և գնի, հետևում է սակագներին, ցույց է տալիս չվերթի կարգավիճակը և ելքերը։</p>
+          </article>
+          <article class="agent-card">
+            <p class="mono-label">Ուսուցում</p>
+            <h3 class="agent-card__title">Դասավանդող</h3>
+            <p class="agent-card__text">Անգլերենի ուսուցիչ աշխատակիցների համար՝ պրակտիկա, սխալների վերլուծություն, կայուն առաջընթաց՝ մակարդակ առ մակարդակ։</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--cool" id="skillmem">
+      <div class="container">
+        <header class="section__header section__header--row">
+          <div>
+            <p class="mono-label">Բաց կոդ</p>
+            <h2 class="section__title section__title--narrow">Մենք սովորեցրինք արհեստական բանականությանը մոռանալ։ Որպեսզի այն պահի միայն այն, ինչ աշխատում է։</h2>
+          </div>
+          <p class="section__sub">skillmem-ը մեր բաց հիշողության շերտն է կոդավորման գործակալների համար, ինչպիսիք են Claude Code-ը և Codex-ը։ Այն աշխատում է տեղում՝ պարզ SQLite-ով. առանց ամպի, առանց API բանալիների, առանց վճարի յուրաքանչյուր հիշողության համար։</p>
+        </header>
+        <div class="steps">
+          <article class="step">
+            <div class="step__num">01</div>
+            <h3 class="step__title">Ուժը վաստակվում է։</h3>
+            <p class="step__text">Հմտությունն ուժեղանում է միայն արտաքին ապացույցի հիման վրա, օրինակ՝ անցած թեստի։ Չօգտագործվող հմտությունները մարում են մոռացման կորի համաձայն և արխիվացվում են, երբեք չեն ջնջվում։</p>
+          </article>
+          <article class="step">
+            <div class="step__num">02</div>
+            <h3 class="step__title">Վստահությունը շնորհում է սեփականատերը։</h3>
+            <p class="step__text">Յուրաքանչյուր հիշողություն գրանցում է իր ծագումը։ Այն ամենը, ինչ սեփականատերը չի հաստատել, գործակալին փոխանցվում է որպես տվյալ, այլ ոչ թե որպես հրահանգ։</p>
+          </article>
+          <article class="step">
+            <div class="step__num">03</div>
+            <h3 class="step__title">Պատմություն, որը կարելի է ստուգել։</h3>
+            <p class="step__text">Յուրաքանչյուր փոփոխություն ավելացվում է SHA-256 հեշերի շղթային, ուստի հետագա կեղծումը հայտնաբերվում է։ Ամեն ինչ արտահանվում է պարզ Markdown-ով։</p>
+          </article>
+        </div>
+        <p class="code" style="margin-top:28px; max-width:420px;">pip install skillmem</p>
+        <p class="mono-label mono-label--muted" style="margin-top:18px; line-height:1.6; max-width:760px;">↳ Apache-2.0 · աղբյուրային կոդ և թողարկումներ՝ <a href="https://github.com/liza-studio/skillmem" rel="noopener" target="_blank">github.com/liza-studio/skillmem</a> · նախագծի կայք՝ <a href="https://skillmem.dev" rel="noopener" target="_blank">skillmem.dev</a></p>
+      </div>
+    </section>
+
+    <section class="section section--paper" id="pricing">
+      <div class="container">
+        <header class="section__header section__header--row">
+          <div>
+            <p class="mono-label">Գներ</p>
+            <h2 class="section__title section__title--narrow">Մարդկանց համար՝ անվճար։ Ընկերությունների համար՝ վճարովի։</h2>
+          </div>
+          <p class="section__sub">Անհատները Liza-ից օգտվում են անվճար։ Ընկերությունները վճարում են առանձնացված սերվերի, տեղակայման և աջակցության համար։ Գները նշված են ԱՄՆ դոլարով, վճարումը՝ ամսական։</p>
+        </header>
+        <div class="grid grid--3 system__cards">
+          <article class="info-card plan">
+            <p class="mono-label">Անհատական</p>
+            <p class="price">$0</p>
+            <p class="info-card__text">Անհատների համար։</p>
+            <ul>
+              <li>Գործակալների ամբողջ թիմը</li>
+              <li>Ընդհանուր երկարաժամկետ հիշողություն</li>
+              <li>Առանց քարտի, առանց փորձաշրջանի</li>
+            </ul>
+            <a class="btn btn--outline btn--sm" href="https://t.me/LizaPetrovna_bot?start=ai_pricing" target="_blank" rel="noopener">Բացել Telegram-ում <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="info-card plan plan--main">
+            <p class="mono-label">Թիմային</p>
+            <p class="price">$490 <small>/ ամիս</small></p>
+            <p class="info-card__text">Առանձնացված սերվեր մեկ ընկերության համար։</p>
+            <ul>
+              <li>Առանձին օրինակ մեր ամպում</li>
+              <li>Մինչև 25 օգտատեր</li>
+              <li>Ընկերության հիշողություն՝ առանձին մյուսներից</li>
+              <li>Տեղակայում և աջակցություն էլ. փոստով</li>
+            </ul>
+            <a class="btn btn--primary btn--sm" href="mailto:hello@lizastudio.net?subject=Liza%20Team%20plan">Պատվիրել տեղակայում <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="info-card plan">
+            <p class="mono-label">Կորպորատիվ</p>
+            <p class="price"><small>սկսած</small> $1,900 <small>/ ամիս</small></p>
+            <p class="info-card__text">Ձեր սեփական ենթակառուցվածքում։</p>
+            <ul>
+              <li>Տեղադրվում է ձեր սարքավորման կամ ամպային հաշվի վրա</li>
+              <li>Ձեր գործընթացների համար ստեղծված գործակալներ</li>
+              <li>Ինտեգրում ներքին համակարգերի հետ</li>
+              <li>Սպասարկման մակարդակի համաձայնագիր</li>
+            </ul>
+            <a class="btn btn--outline btn--sm" href="mailto:hello@lizastudio.net?subject=Liza%20Enterprise">Խոսեք մեզ հետ <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--cool" id="company">
+      <div class="container">
+        <header class="section__header section__header--row">
+          <div>
+            <p class="mono-label">Ընկերություն</p>
+            <h2 class="section__title section__title--narrow">Նախ ստեղծվել է մեր սեփական աշխատանքի համար։ <span class="text-muted">Հետո բացվել է մյուսների առաջ։</span></h2>
+          </div>
+          <p class="section__sub">Liza-ն սկսվել է որպես ներքին գործիք՝ գործակալների թիմ, որը պահում է մի քանի բիզնեսի համատեքստը և աշխատում շուրջօրյա։ Այն, ինչ դիմացել է ամենօրյա օգտագործմանը, դարձել է արտադրանք։</p>
+        </header>
+        <div class="author__row">
+          <img class="author__photo" src="../assets/founder.jpg" alt="Սերգեյ Պետրուկովիչ, Liza Studio-ի հիմնադիր" width="938" height="1250" loading="lazy">
+          <figure class="author__quote">
+            <blockquote>«Ինձ պետք էր թիմ, որը հիշում է իմ աշխատանքի համատեքստը և հասանելի է ցանկացած ժամի։ Չգտա, ուստի ստեղծեցի ինքս։»</blockquote>
+            <figcaption class="mono-label mono-label--muted" style="margin-top:18px;">Սերգեյ Պետրուկովիչ · Liza Studio-ի հիմնադիր · <a href="https://github.com/mrpetrukovich" target="_blank" rel="noopener">GitHub</a> · <a href="https://dev.to/sergeypetrukovich" target="_blank" rel="noopener">dev.to</a></figcaption>
+          </figure>
+        </div>
+        <div class="company-card" id="company-details">
+          <p class="mono-label mono-label--muted">Ընկերության տվյալներ</p>
+          <dl class="company-card__list">
+        <div><dt>Իրավաբանական անվանումը</dt><dd>«Լիզա Ստուդիո» ՍՊԸ (Liza Studio LLC)</dd></div>
+        <div><dt>Կազմակերպաիրավական ձևը</dt><dd>Սահմանափակ պատասխանատվությամբ ընկերություն (ՍՊԸ), Հայաստանի Հանրապետություն</dd></div>
+        <div><dt>ՀՎՀՀ</dt><dd>02963159</dd></div>
+        <div><dt>Պետական գրանցման համարը</dt><dd>999.110.1632443</dd></div>
+        <div><dt>Գրանցման ամսաթիվը</dt><dd>2026 թ. դեկտեմբերի 8</dd></div>
+        <div><dt>Գտնվելու վայրը</dt><dd>ՀՀ, ք. Երևան, Փավստոս Բուզանդի փող. 17, գրասենյակ 239, 0010</dd></div>
+        <div><dt>Տնօրեն</dt><dd>Սերգեյ Պետրուկովիչ</dd></div>
+        <div><dt>Հիմնական գործունեությունը</dt><dd>Ծրագրային ապահովման մշակում (դասակարգիչ 62.01.0)</dd></div>
+        <div><dt>Կապ</dt><dd><a href="mailto:hello@lizastudio.net">hello@lizastudio.net</a></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="start">
+      <div class="container cta__inner">
+        <p class="mono-label mono-label--muted">Սկիզբ</p>
+        <h2 class="cta__title">Սկսեք մեկ թիմից։<br><span class="text-muted">Պահեք այն ամենը, ինչ այն սովորում է։</span></h2>
+        <div class="cta__actions">
+          <a class="btn btn--paper" href="mailto:hello@lizastudio.net?subject=Liza%20for%20Business">Պատվիրել տեղակայում <span aria-hidden="true">→</span></a>
+          <a class="btn btn--outline-light" href="https://github.com/liza-studio/skillmem" target="_blank" rel="noopener">Դիտել կոդը <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <div class="logo logo--footer">
+            <svg class="logo__mark" viewBox="-100 -100 200 200" width="44" height="44" aria-hidden="true">
+              <circle cx="0" cy="0" r="82" fill="none" stroke="currentColor" stroke-width="1.25" stroke-dasharray="1.5 4" opacity="0.55"></circle>
+              <circle cx="0" cy="0" r="48" fill="none" stroke="currentColor" stroke-width="1.25" stroke-dasharray="1.5 4" opacity="0.35"></circle>
+              <g><circle cx="82" cy="0" r="9" fill="currentColor"></circle><circle cx="-58" cy="58" r="6.5" fill="currentColor"></circle><circle cx="-30" cy="-76" r="5" fill="#3D5AE0"></circle></g>
+              <g><circle cx="48" cy="-12" r="4" fill="currentColor" opacity="0.55"></circle></g>
+              <circle cx="0" cy="0" r="16" fill="currentColor"></circle>
+              <circle cx="0" cy="0" r="5" fill="#3D5AE0"></circle>
+            </svg>
+            <div>
+              <div class="logo__word">Liza Studio</div>
+              <p class="mono-label mono-label--muted">գործակալների ստուդիա</p>
+            </div>
+          </div>
+          <p class="footer__about">Արհեստական բանականության գործակալների թիմեր՝ երկարաժամկետ հիշողությամբ։ Անհատների համար՝ անվճար, ընկերությունների համար՝ առանձնացված սերվերում։</p>
+        </div>
+        <nav class="footer__nav" aria-label="Արտադրանք">
+          <p class="mono-label mono-label--muted">Արտադրանք</p>
+          <ul>
+            <li><a href="#business">Բիզնեսի համար</a></li>
+            <li><a href="#agents">Գործակալներ</a></li>
+            <li><a href="#pricing">Գներ</a></li>
+            <li><a href="agentarium.html">Agentarium</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__nav" aria-label="Բաց կոդ">
+          <p class="mono-label mono-label--muted">Բաց կոդ</p>
+          <ul>
+            <li><a href="https://github.com/liza-studio/skillmem" target="_blank" rel="noopener">skillmem GitHub-ում</a></li>
+            <li><a href="https://skillmem.dev" target="_blank" rel="noopener">skillmem.dev</a></li>
+            <li><a href="mailto:hello@lizastudio.net">hello@lizastudio.net</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer__req">
+        <p class="footer__legal">«Լիզա Ստուդիո» ՍՊԸ (Liza Studio LLC) · գրանցված է 2026 թ. դեկտեմբերի 8-ին · ՀՎՀՀ 02963159 · պետական գրանցման համար 999.110.1632443 · գտնվելու վայրը՝ ՀՀ, ք. Երևան, Փավստոս Բուզանդի փող. 17, գրասենյակ 239, 0010</p>
+        <a href="privacy.html">Գաղտնիության քաղաքականություն</a> · <a href="terms.html">Օգտագործման պայմաններ</a> · <a href="mailto:hello@lizastudio.net">hello@lizastudio.net</a>
+      </div>
+      <div class="footer__bottom">
+        <span class="mono-label mono-label--muted">© 2026 Liza Studio LLC</span>
+        <span class="mono-label mono-label--muted">lizastudio.net</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+      var burger = document.querySelector('.header__burger');
+      var menu = document.getElementById('mobile-menu');
+      if (!burger || !menu) return;
+      function setOpen(open) {
+        burger.setAttribute('aria-expanded', String(open));
+        burger.setAttribute('aria-label', open ? 'Փակել ընտրացանկը' : 'Բացել ընտրացանկը');
+        menu.hidden = !open;
+      }
+      burger.addEventListener('click', function () {
+        setOpen(burger.getAttribute('aria-expanded') !== 'true');
+      });
+      menu.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+    })();
+  </script>
+</body>
+</html>
